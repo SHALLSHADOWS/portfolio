@@ -27,6 +27,8 @@ import {
   useTransform,
 } from "motion/react";
 
+const assetUrl = (name) => `${import.meta.env.BASE_URL}assets/${name}`;
+
 const projects = [
   {
     id: "blindtrust",
@@ -49,7 +51,7 @@ const projects = [
       "Circuits de validation",
       "Documents et audit",
     ],
-    image: "/assets/blindtrust-notebook.png",
+    image: assetUrl("blindtrust-notebook.png"),
     imageAlt:
       "Schéma illustré de l'architecture et des workflows de Blindtrust",
   },
@@ -74,7 +76,7 @@ const projects = [
       "FAQ locale",
       "Navigation mobile",
     ],
-    image: "/assets/reprochoice-notebook.png",
+    image: assetUrl("reprochoice-notebook.png"),
     imageAlt:
       "Schéma illustré de l'expérience en ligne et hors ligne de ReproChoice AI",
     href: "https://github.com/SHALLSHADOWS/cavhep-reprochoice",
@@ -100,7 +102,7 @@ const projects = [
       "Matching musical",
       "Qualité des données",
     ],
-    image: "/assets/soundcharts-notebook.png",
+    image: assetUrl("soundcharts-notebook.png"),
     imageAlt:
       "Schéma illustré du pipeline de données SNEP et Soundcharts",
   },
@@ -125,8 +127,8 @@ const projects = [
       "Sessions temps réel",
       "Identités joueurs",
     ],
-    image: "/assets/nextone-score.png",
-    imageSecondary: "/assets/nextone-court.png",
+    image: assetUrl("nextone-score.png"),
+    imageSecondary: assetUrl("nextone-court.png"),
     imageAlt: "Visuel produit de score final dans NextOne",
   },
   {
@@ -150,7 +152,7 @@ const projects = [
       "Recherche de titres",
       "Rapport de transfert",
     ],
-    image: "/assets/playlist-notebook.png",
+    image: assetUrl("playlist-notebook.png"),
     imageAlt:
       "Illustration du pipeline d'automatisation de playlists",
     href:
@@ -394,7 +396,7 @@ export function App() {
 
           <motion.div className="hero-art" style={{ y: reduceMotion ? 0 : heroY }}>
             <img
-              src="/assets/hero-workspace.png"
+              src={assetUrl("hero-workspace.png")}
               alt="Illustration d'un bureau de développeur avec un cahier, un ordinateur et un schéma d'API"
             />
           </motion.div>
