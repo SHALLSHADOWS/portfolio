@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import {
   ArrowRight,
@@ -296,6 +296,18 @@ export function App() {
     restDelta: 0.001,
   });
   const heroY = useTransform(scrollYProgress, [0, 0.25], [0, 44]);
+  const messageSent =
+    new URLSearchParams(window.location.search).get("message") === "sent";
+
+  useEffect(() => {
+    if (!window.location.hash) return undefined;
+    const timeout = window.setTimeout(() => {
+      document.querySelector(window.location.hash)?.scrollIntoView({
+        block: "start",
+      });
+    }, 250);
+    return () => window.clearTimeout(timeout);
+  }, []);
 
   const goToProject = (nextIndex) => {
     const normalized = (nextIndex + projects.length) % projects.length;
@@ -632,6 +644,11 @@ export function App() {
               Je suis disponible pour des opportunités full-stack, produit,
               data ou support technique, en français, à distance ou sur site.
             </p>
+            {messageSent && (
+              <p className="contact-success" role="status">
+                Message envoyé. Merci, je vous répondrai rapidement.
+              </p>
+            )}
           </Reveal>
 
           <div className="contact-layout">

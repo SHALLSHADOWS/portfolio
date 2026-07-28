@@ -895,6 +895,19 @@ img {
   line-height: 1.6;
 }
 
+.contact-success {
+  width: fit-content;
+  margin: 24px auto 0;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  background: rgba(18, 63, 195, 0.08);
+  padding: 11px 18px;
+  color: var(--blue-dark);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
 .contact-layout {
   margin-top: clamp(52px, 5vw, 88px);
   display: grid;
