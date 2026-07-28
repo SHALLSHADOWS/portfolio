@@ -1,9 +1,8 @@
-node_modules
-.DS_Store
-dist
-.vite
-.eslintcache
-coverage
-*.local
+node_modules/
+dist/
+*.log
 
-
+# Local visual QA artifacts
+qa-*.png
+implementation-*.png
+design-qa-comparison.png
