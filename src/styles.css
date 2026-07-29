@@ -1177,6 +1177,22 @@ img {
   gap: 10px;
 }
 
+.site-footer .footer-meta {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 18px;
+}
+
+.footer-meta a {
+  border-bottom: 1px solid transparent;
+}
+
+.footer-meta a:hover,
+.footer-meta a:focus-visible {
+  border-bottom-color: var(--blue);
+  color: var(--blue);
+}
+
 .site-footer svg {
   width: 20px;
   height: 20px;

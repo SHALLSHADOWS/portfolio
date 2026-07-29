@@ -797,7 +797,11 @@ export function App() {
           <CodeBrackets aria-hidden="true" />
           Conçu et développé par Lem Israel Aroukoume
         </div>
-        <span>Ouagadougou · 2026</span>
+        <div className="footer-meta">
+          <a href={assetUrl("tiktok-privacy.html")}>Confidentialité</a>
+          <a href={assetUrl("tiktok-terms.html")}>Conditions</a>
+          <span>Ouagadougou · 2026</span>
+        </div>
       </footer>
 
       <ProjectDialog
