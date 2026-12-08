@@ -1,3 +1,5 @@
+import { useTheme, ThemeSwitcher } from "./theme.jsx";
+import Hero from "./Hero.jsx";
 import { useEffect, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import {
@@ -9,7 +11,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  MapPin,
   Menu,
   NavArrowLeft,
   NavArrowRight,
@@ -24,7 +25,6 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
-  useTransform,
 } from "motion/react";
 
 const assetUrl = (name) => `${import.meta.env.BASE_URL}assets/${name}`;
@@ -51,7 +51,7 @@ const projects = [
       "Circuits de validation",
       "Documents et audit",
     ],
-    image: assetUrl("blindtrust-notebook.png"),
+    image: assetUrl("blindtrust-notebook.webp"),
     imageAlt:
       "Schéma illustré de l'architecture et des workflows de Blindtrust",
   },
@@ -76,7 +76,7 @@ const projects = [
       "FAQ locale",
       "Navigation mobile",
     ],
-    image: assetUrl("reprochoice-notebook.png"),
+    image: assetUrl("reprochoice-notebook.webp"),
     imageAlt:
       "Schéma illustré de l'expérience en ligne et hors ligne de ReproChoice AI",
     href: "https://github.com/SHALLSHADOWS/cavhep-reprochoice",
@@ -102,7 +102,7 @@ const projects = [
       "Matching musical",
       "Qualité des données",
     ],
-    image: assetUrl("soundcharts-notebook.png"),
+    image: assetUrl("soundcharts-notebook.webp"),
     imageAlt:
       "Schéma illustré du pipeline de données SNEP et Soundcharts",
   },
@@ -127,7 +127,7 @@ const projects = [
       "Sessions temps réel",
       "Identités joueurs",
     ],
-    image: assetUrl("nextone-score.png"),
+    image: assetUrl("nextone-score.webp"),
     imageSecondary: assetUrl("nextone-court.png"),
     imageAlt: "Visuel produit de score final dans NextOne",
   },
@@ -152,7 +152,7 @@ const projects = [
       "Recherche de titres",
       "Rapport de transfert",
     ],
-    image: assetUrl("playlist-notebook.png"),
+    image: assetUrl("playlist-notebook.webp"),
     imageAlt:
       "Illustration du pipeline d'automatisation de playlists",
     href:
@@ -206,9 +206,11 @@ function ProjectVisual({ project, expanded = false }) {
   if (project.imageSecondary) {
     return (
       <div className={`nextone-visual ${expanded ? "is-expanded" : ""}`}>
-        <img src={project.image} alt={project.imageAlt} />
+        <img src={project.image} alt={project.imageAlt} loading={expanded ? "eager" : "lazy"} decoding="async" />
         <img
           src={project.imageSecondary}
+          loading={expanded ? "eager" : "lazy"}
+          decoding="async"
           alt="Visuel du terrain de NextOne"
         />
       </div>
@@ -219,6 +221,11 @@ function ProjectVisual({ project, expanded = false }) {
     <img
       className={`project-image ${expanded ? "is-expanded" : ""}`}
       src={project.image}
+      srcSet={`${project.image.replace('.webp', '-800.webp')} 800w, ${project.image} 1536w`}
+      sizes={expanded ? "90vw" : "(max-width: 820px) 100vw, 66vw"}
+      width="1536" height="1024"
+      loading={expanded ? "eager" : "lazy"}
+      decoding="async"
       alt={project.imageAlt}
     />
   );
@@ -284,6 +291,7 @@ function ProjectDialog({ project, open, onOpenChange }) {
 }
 
 export function App() {
+  const theme = useTheme();
   const [activeIndex, setActiveIndex] = useState(0);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -295,7 +303,6 @@ export function App() {
     damping: 28,
     restDelta: 0.001,
   });
-  const heroY = useTransform(scrollYProgress, [0, 0.25], [0, 44]);
   const messageSent =
     new URLSearchParams(window.location.search).get("message") === "sent";
 
@@ -348,71 +355,11 @@ export function App() {
             Contact
           </a>
         </nav>
+        <ThemeSwitcher preference={theme.preference} onChange={theme.setPreference} />
       </header>
 
       <main>
-        <section className="hero" id="top">
-          <div className="hero-copy">
-            <motion.p
-              className="location-line"
-              initial={reduceMotion ? false : { opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.55 }}
-            >
-              <MapPin aria-hidden="true" />
-              Ouagadougou / Remote
-            </motion.p>
-
-            <motion.h1
-              initial={reduceMotion ? false : { opacity: 0, y: 36 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            >
-              Je transforme
-              <br />
-              des métiers complexes
-              <br />
-              en logiciels <em>simples.</em>
-            </motion.h1>
-
-            <motion.p
-              className="hero-intro"
-              initial={reduceMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.25 }}
-            >
-              Je conçois des outils SaaS, des APIs robustes, des pipelines de
-              données et des expériences IA qui font gagner du temps et rendent
-              les décisions plus fiables.
-            </motion.p>
-
-            <motion.div
-              className="hero-actions"
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.4 }}
-            >
-              <a className="primary-action" href="#projets">
-                Voir mes projets <ArrowRight aria-hidden="true" />
-              </a>
-              <a
-                className="secondary-action"
-                href="https://github.com/SHALLSHADOWS"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Github aria-hidden="true" /> GitHub
-              </a>
-            </motion.div>
-          </div>
-
-          <motion.div className="hero-art" style={{ y: reduceMotion ? 0 : heroY }}>
-            <img
-              src={assetUrl("hero-workspace.png")}
-              alt="Illustration d'un bureau de développeur avec un cahier, un ordinateur et un schéma d'API"
-            />
-          </motion.div>
-        </section>
+        <Hero mode={theme.mode} />
 
         <section className="projects-section" id="projets">
           <Reveal className="section-heading">
@@ -424,92 +371,22 @@ export function App() {
             </p>
           </Reveal>
 
-          <div className="project-tabs" role="tablist" aria-label="Choisir un projet">
-            {projects.map((project, index) => (
-              <button
-                key={project.id}
-                type="button"
-                role="tab"
-                aria-selected={activeIndex === index}
-                className={activeIndex === index ? "is-active" : ""}
-                onClick={() => setActiveIndex(index)}
-              >
-                <span>{project.number}</span>
-                {project.title}
-              </button>
-            ))}
-          </div>
-
-          <div className="notebook-stage">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.article
-                className="notebook"
-                key={activeProject.id}
-                initial={
-                  reduceMotion
-                    ? false
-                    : { opacity: 0, rotateY: -5, x: 24 }
-                }
-                animate={{ opacity: 1, rotateY: 0, x: 0 }}
-                exit={
-                  reduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, rotateY: 5, x: -20 }
-                }
-                transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <Attachment className="paperclip-icon" aria-hidden="true" />
-                <div className="notebook-left">
-                  <p className="project-kicker">{activeProject.kicker}</p>
-                  <h3>{activeProject.title}</h3>
-                  <p className="project-summary">{activeProject.summary}</p>
-
-                  <ul className="project-bullets">
-                    {activeProject.bullets.map((bullet) => (
-                      <li key={bullet}>
-                        <Check aria-hidden="true" /> {bullet}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <button
-                    className="text-button"
-                    type="button"
-                    onClick={() => setDialogOpen(true)}
-                  >
-                    Lire l’étude de cas <ArrowUpRight aria-hidden="true" />
-                  </button>
-                </div>
-
-                <div className="notebook-spine" aria-hidden="true" />
-
-                <div className="notebook-right">
-                  <div className="project-story">
-                    <article>
-                      <span>Enjeu</span>
-                      <p>{activeProject.challenge}</p>
-                    </article>
-                    <article>
-                      <span>Ma réponse</span>
-                      <p>{activeProject.response}</p>
-                    </article>
-                    <article>
-                      <span>Impact</span>
-                      <p>{activeProject.impact}</p>
-                    </article>
-                  </div>
-
-                  <ProjectVisual project={activeProject} />
-                </div>
-
-                <div className="notebook-stack">
-                  {activeProject.stack.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
-                </div>
-              </motion.article>
-            </AnimatePresence>
-
+          <div className="project-toolbar">
+            <div className="project-tabs" role="tablist" aria-label="Choisir un projet">
+              {projects.map((project, index) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeIndex === index}
+                  className={activeIndex === index ? "is-active" : ""}
+                  onClick={() => setActiveIndex(index)}
+                >
+                  <span>{project.number}</span>
+                  {project.title}
+                </button>
+              ))}
+            </div>
             <div className="notebook-controls">
               <button
                 className="icon-button"
@@ -532,6 +409,62 @@ export function App() {
                 <NavArrowRight aria-hidden="true" />
               </button>
             </div>
+          </div>
+
+          <div className="notebook-stage">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.article
+                className="notebook"
+                key={activeProject.id}
+                initial={
+                  reduceMotion
+                    ? false
+                    : { opacity: 0, rotateY: -5, x: 24 }
+                }
+                animate={{ opacity: 1, rotateY: 0, x: 0 }}
+                exit={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, rotateY: 5, x: -20 }
+                }
+                transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Attachment className="paperclip-icon" aria-hidden="true" />
+                <div className="notebook-right">
+                  <ProjectVisual project={activeProject} />
+                </div>
+
+                <div className="notebook-spine" aria-hidden="true" />
+
+                <div className="notebook-left">
+                  <p className="project-kicker">{activeProject.kicker}</p>
+                  <h3>{activeProject.title}</h3>
+                  <p className="project-summary">{activeProject.summary}</p>
+
+                  <ul className="project-bullets">
+                    {activeProject.bullets.map((bullet) => (
+                      <li key={bullet}>
+                        <Check aria-hidden="true" /> {bullet}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <button
+                    className="text-button"
+                    type="button"
+                    onClick={() => setDialogOpen(true)}
+                  >
+                    Lire l’étude de cas <ArrowUpRight aria-hidden="true" />
+                  </button>
+                </div>
+
+                <div className="notebook-stack">
+                  {activeProject.stack.map((item) => (
+                    <span key={item}>{item}</span>
+                  ))}
+                </div>
+              </motion.article>
+            </AnimatePresence>
           </div>
         </section>
 

@@ -3,10 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem('portfolio-theme'); } catch {}
+        const hour = new Date().getHours();
+        document.documentElement.dataset.theme = saved === 'day' || saved === 'night'
+          ? saved : hour >= 7 && hour < 19 ? 'day' : 'night';
+      })();
+    </script>
     <meta
       name="description"
       content="Portfolio de Lem Israel Aroukoume, développeur full-stack spécialisé en produits SaaS, APIs, data et IA appliquée."
     />
+    <link rel="preload" as="image" href="%BASE_URL%assets/hero-workspace.webp"
+      imagesrcset="%BASE_URL%assets/hero-workspace-800.webp 800w, %BASE_URL%assets/hero-workspace.webp 1664w"
+      imagesizes="(max-width: 820px) calc(100vw - 36px), 46vw" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
