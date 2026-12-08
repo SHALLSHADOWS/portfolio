@@ -1,6 +1,7 @@
+import { contactEmailLink, sendContactMessage } from "./contact.mjs";
 import { useTheme, ThemeSwitcher } from "./theme.jsx";
 import Hero from "./Hero.jsx";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import {
   ArrowRight,
@@ -295,6 +296,9 @@ export function App() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [contactState, setContactState] = useState("idle");
+  const [emailFallback, setEmailFallback] = useState("mailto:aroukoumeisrael@gmail.com");
+  const sendingContact = useRef(false);
   const reduceMotion = useReducedMotion();
   const activeProject = projects[activeIndex];
   const { scrollYProgress } = useScroll();
@@ -303,8 +307,6 @@ export function App() {
     damping: 28,
     restDelta: 0.001,
   });
-  const messageSent =
-    new URLSearchParams(window.location.search).get("message") === "sent";
 
   useEffect(() => {
     if (!window.location.hash) return undefined;
@@ -315,6 +317,26 @@ export function App() {
     }, 250);
     return () => window.clearTimeout(timeout);
   }, []);
+
+  const submitContact = async (event) => {
+    event.preventDefault();
+    if (sendingContact.current) return;
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    if (data._honey) return;
+    sendingContact.current = true;
+    setContactState("sending");
+    setEmailFallback(contactEmailLink(data));
+    try {
+      await sendContactMessage(data);
+      setContactState("success");
+      form.reset();
+    } catch {
+      setContactState("error");
+    } finally {
+      sendingContact.current = false;
+    }
+  };
 
   const goToProject = (nextIndex) => {
     const normalized = (nextIndex + projects.length) % projects.length;
@@ -577,11 +599,7 @@ export function App() {
               Je suis disponible pour des opportunités full-stack, produit,
               data ou support technique, en français, à distance ou sur site.
             </p>
-            {messageSent && (
-              <p className="contact-success" role="status">
-                Message envoyé. Merci, je vous répondrai rapidement.
-              </p>
-            )}
+
           </Reveal>
 
           <div className="contact-layout">
@@ -639,8 +657,12 @@ export function App() {
             <Reveal className="contact-form-wrap" delay={0.08}>
               <form
                 className="contact-form"
-                action="https://formsubmit.co/aroukoumeisrael@gmail.com"
-                method="POST"
+                onSubmit={submitContact}
+                aria-busy={contactState === "sending"}
+                onChange={(event) => {
+                  if (contactState === "error") setEmailFallback(contactEmailLink(Object.fromEntries(new FormData(event.currentTarget))));
+                  if (contactState === "success") setContactState("idle");
+                }}
               >
                 <input
                   type="hidden"
@@ -649,11 +671,7 @@ export function App() {
                 />
                 <input type="hidden" name="_template" value="table" />
                 <input type="hidden" name="_captcha" value="false" />
-                <input
-                  type="hidden"
-                  name="_next"
-                  value="https://shallshadows.github.io/portfolio/?message=sent#contact"
-                />
+
                 <input
                   className="form-honey"
                   type="text"
@@ -676,6 +694,7 @@ export function App() {
                       name="name"
                       autoComplete="name"
                       placeholder="Nom et prénom"
+                      disabled={contactState === "sending"}
                       required
                     />
                   </label>
@@ -686,6 +705,7 @@ export function App() {
                       name="email"
                       autoComplete="email"
                       placeholder="vous@entreprise.com"
+                      disabled={contactState === "sending"}
                       required
                     />
                   </label>
@@ -696,6 +716,7 @@ export function App() {
                   <input
                     type="text"
                     name="company"
+                    disabled={contactState === "sending"}
                     autoComplete="organization"
                     placeholder="Nom de l’entreprise ou du projet"
                   />
@@ -705,18 +726,27 @@ export function App() {
                   <span>Votre message *</span>
                   <textarea
                     name="message"
+                    disabled={contactState === "sending"}
                     rows="7"
                     placeholder="Parlez-moi du rôle, du projet ou du problème à résoudre…"
                     required
                   />
                 </label>
 
+                {contactState === "success" && <div className="contact-feedback is-success" role="status">
+                  Votre message a été pris en charge. Merci, je vous répondrai rapidement.
+                </div>}
+                {contactState === "error" && <div className="contact-feedback is-error" role="alert">
+                  <strong>L’envoi n’a pas pu être confirmé.</strong>
+                  <p>Le service d’envoi est momentanément indisponible. Votre texte est conservé. Vous pouvez réessayer ou l’envoyer avec votre application e-mail.</p>
+                  <a className="text-link" href={emailFallback}>Ouvrir mon application e-mail <ArrowUpRight aria-hidden="true" /></a>
+                </div>}
                 <div className="form-footer">
                   <p>
-                    Votre message sera envoyé directement à mon adresse e-mail.
+                    Vous pouvez aussi me contacter directement par e-mail ou WhatsApp.
                   </p>
-                  <button className="primary-action" type="submit">
-                    Envoyer le message <SendMail aria-hidden="true" />
+                  <button className="primary-action" type="submit" disabled={contactState === "sending"}>
+                    {contactState === "sending" ? "Envoi en cours…" : contactState === "error" ? "Réessayer l’envoi" : "Envoyer le message"} <SendMail aria-hidden="true" />
                   </button>
                 </div>
               </form>
