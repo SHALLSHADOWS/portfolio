@@ -1,7 +1,7 @@
 export const CONTACT_EMAIL = "aroukoumeisrael@gmail.com";
 
 export function contactEmailLink(data) {
-  const subject = `Contact portfolio — ${data.company || data.name || "Nouveau message"}`;
+  const subject = `Contact portfolio : ${data.company || data.name || "Nouveau message"}`;
   const body = `${data.message || ""}\n\nNom : ${data.name || ""}\nE-mail : ${data.email || ""}\nEntreprise / projet : ${data.company || ""}`;
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

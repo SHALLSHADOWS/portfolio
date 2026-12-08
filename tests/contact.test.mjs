@@ -33,7 +33,7 @@ test("network failures are not reported as delivered", async () => {
 test("fallback email preserves Unicode, newlines and special characters", () => {
   const link = contactEmailLink(data);
   const query = new URLSearchParams(link.split("?")[1]);
-  assert.equal(query.get("subject"), "Contact portfolio — Projet A&B");
+  assert.equal(query.get("subject"), "Contact portfolio : Projet A&B");
   assert.ok(query.get("body").startsWith(data.message));
   assert.ok(query.get("body").includes(data.email));
 });
