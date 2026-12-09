@@ -35,8 +35,8 @@ const categories = ["Web", "Mobile", "IA/Data", "Backend/API"];
 const projects = [
   {
     id: "edge-cloud",
-    title: "Vidéosurveillance Edge to Cloud",
-    kicker: "Projet client · Vidéo et IoT",
+    title: "Video Surveillance",
+    kicker: "Edge to Cloud · Vidéo et IoT",
     featured: true,
     client: true,
     categories: ["Backend/API", "IA/Data"],
@@ -57,29 +57,10 @@ const projects = [
       "Portail web et mode démo sans caméra",
     ],
     note: "Projet réalisé pour un client. Code non public.",
-    diagram: {
-      groups: [
-        {
-          title: "Sur site (edge)",
-          arrows: true,
-          nodes: [
-            { name: "Caméra RTSP" },
-            { name: "Frigate + go2rtc", detail: "Détection" },
-            { name: "MQTT Mosquitto", detail: "Événements" },
-            { name: "Agent edge", detail: "File SQLite, reprises" },
-          ],
-        },
-        {
-          title: "Cloud",
-          arrows: true,
-          nodes: [
-            { name: "API FastAPI", detail: "Événements et clips" },
-            { name: "PostgreSQL + MinIO", detail: "Données et vidéos" },
-            { name: "Portail web", detail: "Consultation" },
-          ],
-        },
-      ],
-    },
+    image: assetUrl("video-surveillance-notebook.webp"),
+    imageSize: [1152, 864],
+    imageAlt:
+      "Schéma illustré de l’architecture de Video Surveillance : caméra, Frigate, MQTT et agent edge sur site, puis API, PostgreSQL, MinIO et portail web dans le cloud",
   },
   {
     id: "blindtrust",
@@ -146,34 +127,14 @@ const projects = [
       "Espace d’administration",
     ],
     note: "Code non public.",
-    diagram: {
-      groups: [
-        {
-          title: "Applications",
-          nodes: [
-            { name: "Site web", detail: "Next.js, PWA" },
-            { name: "Mobile", detail: "Flutter" },
-          ],
-        },
-        {
-          title: "API",
-          nodes: [
-            { name: "NestJS", detail: "Auth par téléphone, réservations, billets, admin" },
-          ],
-        },
-        {
-          title: "Données",
-          nodes: [
-            { name: "PostgreSQL", detail: "Via Prisma" },
-            { name: "Firebase", detail: "Côté mobile" },
-          ],
-        },
-      ],
-    },
+    image: assetUrl("cervo-notebook.webp"),
+    imageSize: [1152, 864],
+    imageAlt:
+      "Schéma illustré de l’architecture de Cervo : site web Next.js, application Flutter, API NestJS, PostgreSQL avec Prisma et Firebase côté mobile",
   },
   {
     id: "devstreet",
-    title: "devstreet",
+    title: "DevStreet",
     kicker: "Projet perso · Full-stack · En équipe",
     categories: ["Web", "Backend/API"],
     summary:
@@ -193,30 +154,10 @@ const projects = [
       "CI/CD GitHub Actions",
     ],
     href: "https://github.com/wendkoagenda/devstreet",
-    diagram: {
-      groups: [
-        {
-          title: "Interface",
-          nodes: [
-            { name: "React 19 + TypeScript", detail: "Vite, Redux Toolkit, Tailwind" },
-          ],
-        },
-        {
-          title: "API",
-          nodes: [
-            { name: "Django REST", detail: "ViewSet, Service, Repository" },
-            { name: "JWT", detail: "Rôles et permissions" },
-          ],
-        },
-        {
-          title: "Données et livraison",
-          nodes: [
-            { name: "PostgreSQL" },
-            { name: "GitHub Actions", detail: "CI et CD" },
-          ],
-        },
-      ],
-    },
+    image: assetUrl("devstreet-notebook.webp"),
+    imageSize: [1152, 864],
+    imageAlt:
+      "Schéma illustré de l’architecture de DevStreet : interface React, API Django REST en couches avec PostgreSQL, authentification et rôles, pipelines GitHub Actions",
   },
   {
     id: "reprochoice",
@@ -246,7 +187,7 @@ const projects = [
   },
   {
     id: "startup-studio-ai",
-    title: "startup_studio_ai",
+    title: "Startup Studio AI",
     kicker: "IA · Agent d’idéation",
     categories: ["IA/Data"],
     summary:
@@ -266,18 +207,10 @@ const projects = [
       "Chat fonctionnel",
     ],
     note: "Code non publié.",
-    diagram: {
-      groups: [
-        {
-          title: "Briques de l’agent",
-          nodes: [
-            { name: "RAG", detail: "Construit par mes soins" },
-            { name: "OCR", detail: "Fonctionnel" },
-            { name: "Chat", detail: "Fonctionnel" },
-          ],
-        },
-      ],
-    },
+    image: assetUrl("startup-studio-notebook.webp"),
+    imageSize: [1152, 864],
+    imageAlt:
+      "Schéma illustré de Startup Studio AI : chat, OCR et RAG reliés à un agent d’idéation qui produit une idée de startup structurée",
   },
   {
     id: "soundcharts",
@@ -325,15 +258,16 @@ const projects = [
       "Sessions de jeu",
       "Cartes joueurs",
     ],
-    image: assetUrl("nextone-score.webp"),
-    imageSecondary: assetUrl("nextone-court.png"),
-    imageAlt: "Visuel produit de score final dans NextOne",
+    image: assetUrl("nextone-notebook.webp"),
+    imageSize: [1152, 864],
+    imageAlt:
+      "Schéma illustré de l’architecture de NextOne : interface React et Vite, espace admin, API Node.js Express, Prisma et PostgreSQL",
   },
 ];
 
 const tools = [
   {
-    name: "wa-bot",
+    name: "WA Bot",
     type: "Node.js · WhatsApp",
     detail: "Bot WhatsApp personnel avec tableau de bord protégé et déploiement sur Render.",
   },
@@ -365,62 +299,20 @@ function Reveal({ children, className = "", delay = 0 }) {
   );
 }
 
-function DiagramVisual({ project, expanded = false }) {
-  return (
-    <div
-      className={`diagram-visual ${expanded ? "is-expanded" : ""}`}
-      role="img"
-      aria-label={`Schéma d’architecture de ${project.title}`}
-    >
-      <p className="diagram-caption">Schéma d’architecture</p>
-      <div className="diagram-groups">
-        {project.diagram.groups.map((group) => (
-          <div className="diagram-group" key={group.title}>
-            <h4>{group.title}</h4>
-            <ol className={group.arrows ? "has-arrows" : ""}>
-              {group.nodes.map((node) => (
-                <li key={node.name}>
-                  <strong>{node.name}</strong>
-                  {node.detail && <span>{node.detail}</span>}
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ProjectVisual({ project, expanded = false }) {
-  if (project.diagram) {
-    return <DiagramVisual project={project} expanded={expanded} />;
-  }
-
-  if (project.imageSecondary) {
-    return (
-      <div className={`nextone-visual ${expanded ? "is-expanded" : ""}`}>
-        <img src={project.image} alt={project.imageAlt} loading={expanded ? "eager" : "lazy"} decoding="async" />
-        <img
-          src={project.imageSecondary}
-          loading={expanded ? "eager" : "lazy"}
-          decoding="async"
-          alt="Visuel du terrain de NextOne"
-        />
-      </div>
-    );
-  }
+function ProjectVisual({ project, expanded = false, onOpen }) {
+  const [width, height] = project.imageSize || [1536, 1024];
 
   return (
     <img
       className={`project-image ${expanded ? "is-expanded" : ""}`}
       src={project.image}
-      srcSet={`${project.image.replace('.webp', '-800.webp')} 800w, ${project.image} 1536w`}
+      srcSet={`${project.image.replace('.webp', '-800.webp')} 800w, ${project.image} ${width}w`}
       sizes={expanded ? "90vw" : "(max-width: 820px) 100vw, 66vw"}
-      width="1536" height="1024"
+      width={width} height={height}
       loading={expanded ? "eager" : "lazy"}
       decoding="async"
       alt={project.imageAlt}
+      onClick={onOpen}
     />
   );
 }
@@ -448,6 +340,14 @@ function ProjectDialog({ project, open, onOpenChange }) {
             </Dialog.Description>
 
             <ProjectVisual project={project} expanded />
+            <a
+              className="text-link image-full-link"
+              href={project.image}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Ouvrir le schéma en taille réelle <OpenNewWindow aria-hidden="true" />
+            </a>
 
             <div className="dialog-story">
               <article>
@@ -707,7 +607,7 @@ export function App() {
               >
                 <Attachment className="paperclip-icon" aria-hidden="true" />
                 <div className="notebook-right">
-                  <ProjectVisual project={activeProject} />
+                  <ProjectVisual project={activeProject} onOpen={() => setDialogOpen(true)} />
                 </div>
 
                 <div className="notebook-spine" aria-hidden="true" />
