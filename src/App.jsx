@@ -30,52 +30,214 @@ import {
 
 const assetUrl = (name) => `${import.meta.env.BASE_URL}assets/${name}`;
 
+const categories = ["Web", "Mobile", "IA/Data", "Backend/API"];
+
 const projects = [
   {
-    id: "blindtrust",
-    number: "01",
-    title: "Blindtrust",
-    kicker: "SaaS métier · Projet phare",
+    id: "edge-cloud",
+    title: "Vidéosurveillance Edge to Cloud",
+    kicker: "Projet client · Vidéo et IoT",
+    featured: true,
+    client: true,
+    categories: ["Backend/API", "IA/Data"],
     summary:
-      "Une plateforme multi-acteurs pour piloter des programmes cofinancés, leurs budgets, leurs dépenses et leurs preuves documentaires.",
+      "Une chaîne de vidéosurveillance complète, de la caméra au portail web, construite autour de Frigate pour un client.",
+    challenge:
+      "Relier des caméras installées sur site à une plateforme cloud : détecter les événements en local, puis les remonter avec leurs images et leurs clips.",
+    response:
+      "Frigate et go2rtc pour la détection, MQTT (Mosquitto) pour les événements, un agent edge Python avec file SQLite et reprises d’envoi, une API FastAPI, PostgreSQL, MinIO pour les clips et un portail web. Le tout tourne avec Docker Compose.",
+    impact:
+      "Une démo reproductible de bout en bout, avec un mode sans caméra, des scripts de test et des gabarits de configuration sans secret, dont une variante pour matériel Intel (VAAPI et OpenVINO).",
+    role: "Architecture et développement de la chaîne, de l’agent edge au portail",
+    stack: ["Frigate", "MQTT", "Python", "FastAPI", "PostgreSQL", "MinIO", "Docker"],
+    bullets: [
+      "Détection locale avec Frigate",
+      "Agent edge avec file d’envoi et reprises",
+      "API cloud, PostgreSQL et stockage MinIO",
+      "Portail web et mode démo sans caméra",
+    ],
+    note: "Projet réalisé pour un client. Code non public.",
+    diagram: {
+      groups: [
+        {
+          title: "Sur site (edge)",
+          arrows: true,
+          nodes: [
+            { name: "Caméra RTSP" },
+            { name: "Frigate + go2rtc", detail: "Détection" },
+            { name: "MQTT Mosquitto", detail: "Événements" },
+            { name: "Agent edge", detail: "File SQLite, reprises" },
+          ],
+        },
+        {
+          title: "Cloud",
+          arrows: true,
+          nodes: [
+            { name: "API FastAPI", detail: "Événements et clips" },
+            { name: "PostgreSQL + MinIO", detail: "Données et vidéos" },
+            { name: "Portail web", detail: "Consultation" },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "blindtrust",
+    title: "Blindtrust",
+    kicker: "SaaS métier · Projet professionnel",
+    categories: ["Web", "Backend/API"],
+    summary:
+      "Une plateforme multi-acteurs pour piloter des programmes cofinancés : budgets, dépenses et preuves documentaires.",
     challenge:
       "Des règles métier lourdes, des validations à plusieurs niveaux et des informations dispersées entre partenaires.",
     response:
-      "Des interfaces React/TypeScript, une API Django REST, une GED et un modèle de permissions pensé pour la traçabilité.",
+      "Des interfaces React et TypeScript, une API Django REST, une GED et un modèle de permissions pensé pour la traçabilité.",
     impact:
-      "Un même espace pour suivre les dossiers, fiabiliser les contrôles et rendre les décisions plus lisibles.",
+      "Un même espace pour suivre les dossiers, contrôler les dépenses et rendre les décisions plus lisibles.",
     role: "Développement full-stack, architecture produit et workflows",
     stack: ["React", "TypeScript", "Django REST", "PostgreSQL", "GED"],
     bullets: [
-      "Architecture multi-tenant",
       "Budgets et dépenses",
       "Circuits de validation",
       "Documents et audit",
+      "Architecture multi-tenant",
+    ],
+    details: [
+      {
+        title: "Pilotage",
+        text: "Budgets, dépenses et suivi des programmes cofinancés.",
+      },
+      {
+        title: "Validation",
+        text: "Circuits de validation à plusieurs niveaux entre les acteurs.",
+      },
+      {
+        title: "Documents",
+        text: "GED et preuves documentaires rattachées aux dossiers.",
+      },
+      {
+        title: "Accès et audit",
+        text: "Architecture multi-tenant, permissions et traçabilité.",
+      },
     ],
     image: assetUrl("blindtrust-notebook.webp"),
     imageAlt:
       "Schéma illustré de l'architecture et des workflows de Blindtrust",
   },
   {
+    id: "cervo",
+    title: "Cervo",
+    kicker: "Web · Mobile · API · Sorties à Kara",
+    categories: ["Web", "Mobile", "Backend/API"],
+    summary:
+      "Une plateforme pour découvrir et réserver des sorties à Kara, avec un site web, une application mobile et une API.",
+    challenge:
+      "Les informations sur les sorties sont dispersées entre statuts WhatsApp, groupes et affiches : prix, lieu et réservation ne sont pas toujours clairs.",
+    response:
+      "Un site Next.js, une API NestJS avec Prisma et PostgreSQL (réservations, billets, authentification par téléphone) et une application Flutter.",
+    impact:
+      "Un produit en construction, documenté (vision, règles métier, contrat d’API) et couvert par des tests. L’application mobile compile en APK de test.",
+    role: "Conception produit, API, web et mobile",
+    stack: ["Next.js", "NestJS", "Prisma", "PostgreSQL", "Flutter"],
+    bullets: [
+      "Catalogue d’événements",
+      "Réservation et paiement par justificatif",
+      "Billets avec QR code",
+      "Espace d’administration",
+    ],
+    note: "Code non public.",
+    diagram: {
+      groups: [
+        {
+          title: "Applications",
+          nodes: [
+            { name: "Site web", detail: "Next.js, PWA" },
+            { name: "Mobile", detail: "Flutter" },
+          ],
+        },
+        {
+          title: "API",
+          nodes: [
+            { name: "NestJS", detail: "Auth par téléphone, réservations, billets, admin" },
+          ],
+        },
+        {
+          title: "Données",
+          nodes: [
+            { name: "PostgreSQL", detail: "Via Prisma" },
+            { name: "Firebase", detail: "Côté mobile" },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: "devstreet",
+    title: "devstreet",
+    kicker: "Projet perso · Full-stack · En équipe",
+    categories: ["Web", "Backend/API"],
+    summary:
+      "Une base full-stack Django REST et React avec authentification JWT, rôles et permissions.",
+    challenge:
+      "Poser une architecture claire pour un projet développé à plusieurs : authentification, rôles, qualité du code et déploiement.",
+    response:
+      "Une API Django REST en couches (ViewSet, Service, Repository) avec PostgreSQL et JWT, une interface React 19 et TypeScript, et des pipelines CI/CD GitHub Actions.",
+    impact:
+      "Un dépôt public et collaboratif, avec 47 commits et 19 pull requests de ma part.",
+    role: "Développement full-stack en équipe",
+    stack: ["Django REST", "React", "TypeScript", "PostgreSQL", "GitHub Actions"],
+    bullets: [
+      "API en couches",
+      "JWT, rôles et permissions",
+      "Interface React 19",
+      "CI/CD GitHub Actions",
+    ],
+    href: "https://github.com/wendkoagenda/devstreet",
+    diagram: {
+      groups: [
+        {
+          title: "Interface",
+          nodes: [
+            { name: "React 19 + TypeScript", detail: "Vite, Redux Toolkit, Tailwind" },
+          ],
+        },
+        {
+          title: "API",
+          nodes: [
+            { name: "Django REST", detail: "ViewSet, Service, Repository" },
+            { name: "JWT", detail: "Rôles et permissions" },
+          ],
+        },
+        {
+          title: "Données et livraison",
+          nodes: [
+            { name: "PostgreSQL" },
+            { name: "GitHub Actions", detail: "CI et CD" },
+          ],
+        },
+      ],
+    },
+  },
+  {
     id: "reprochoice",
-    number: "02",
     title: "ReproChoice AI",
     kicker: "Mobile · IA responsable · Offline-first",
+    categories: ["Mobile", "IA/Data"],
     summary:
-      "Une PWA mobile d’aide au choix contraceptif, conçue pour rester utile même avec une connexion limitée.",
+      "Une PWA mobile d’aide au choix contraceptif, conçue pour le HASH Innovation Challenge et utilisable avec une connexion limitée.",
     challenge:
       "Rendre une information sensible, fiable et compréhensible accessible sur des réseaux instables.",
     response:
-      "Une expérience Expo/React Native avec chat IA, base de connaissances locale, FAQ et bascule automatique hors ligne.",
+      "Une application Expo et React Native avec chat IA, base de connaissances locale, FAQ et bascule automatique hors ligne.",
     impact:
-      "Un parcours conversationnel qui privilégie l’autonomie, la confidentialité et la continuité d’accès.",
+      "Un parcours conversationnel guidé, avec 6 méthodes détaillées et une FAQ de 12 questions qui restent consultables hors ligne.",
     role: "Conception produit, frontend mobile et intégration IA",
     stack: ["Expo", "React Native", "TypeScript", "Zustand", "OpenAI"],
     bullets: [
       "Chat IA encadré",
       "Mode hors ligne",
       "FAQ locale",
-      "Navigation mobile",
+      "Fiches méthodes",
     ],
     image: assetUrl("reprochoice-notebook.webp"),
     imageAlt:
@@ -83,10 +245,45 @@ const projects = [
     href: "https://github.com/SHALLSHADOWS/cavhep-reprochoice",
   },
   {
+    id: "startup-studio-ai",
+    title: "startup_studio_ai",
+    kicker: "IA · Agent d’idéation",
+    categories: ["IA/Data"],
+    summary:
+      "Un agent d’idéation pour aider à faire émerger et structurer des idées de startups.",
+    challenge:
+      "Accompagner la réflexion qui mène d’une intuition à une idée de startup structurée.",
+    response:
+      "J’ai construit le RAG de l’agent. La partie OCR et le chat fonctionnent.",
+    impact:
+      "Un projet en cours, qui vit pour l’instant sur ma machine et n’est pas publié.",
+    role: "Conception et construction du RAG",
+    stack: ["RAG", "OCR", "Chat IA"],
+    bullets: [
+      "Agent d’idéation de startups",
+      "RAG construit par mes soins",
+      "OCR fonctionnel",
+      "Chat fonctionnel",
+    ],
+    note: "Code non publié.",
+    diagram: {
+      groups: [
+        {
+          title: "Briques de l’agent",
+          nodes: [
+            { name: "RAG", detail: "Construit par mes soins" },
+            { name: "OCR", detail: "Fonctionnel" },
+            { name: "Chat", detail: "Fonctionnel" },
+          ],
+        },
+      ],
+    },
+  },
+  {
     id: "soundcharts",
-    number: "03",
     title: "SNEP × Soundcharts",
     kicker: "Data engineering · IA appliquée",
+    categories: ["IA/Data", "Backend/API"],
     summary:
       "Un pipeline qui transforme des milliers de fichiers musicaux hétérogènes en données enrichies et exploitables.",
     challenge:
@@ -109,82 +306,47 @@ const projects = [
   },
   {
     id: "nextone",
-    number: "04",
     title: "NextOne",
-    kicker: "Produit social · Temps réel",
+    kicker: "Produit social · Basket communautaire",
+    categories: ["Web", "Backend/API"],
     summary:
-      "Une expérience communautaire autour des matchs locaux, des joueurs, des scores et des rencontres à venir.",
+      "Un prototype d’application autour des sessions de basket locales : joueurs, matchs, scores et feed communautaire.",
     challenge:
-      "Donner de la visibilité aux parties locales et garder les flux, équipes et scores compréhensibles en temps réel.",
+      "Donner de la visibilité aux parties locales et garder les joueurs, les équipes et les scores lisibles.",
     response:
-      "Une interface React/Vite reliée à Node, Prisma, PostgreSQL et Socket.IO, structurée autour d’un feed vivant.",
+      "Une interface React et Vite reliée à une API Node.js (Express), Prisma et PostgreSQL, avec authentification JWT et rôles.",
     impact:
-      "Un prototype produit complet qui relie découverte, participation et mémoire des matchs.",
+      "Un prototype qui relie découverte, participation et mémoire des matchs : sessions, scores et évaluations de joueurs.",
     role: "Product design, frontend et architecture full-stack",
-    stack: ["React", "Node.js", "Prisma", "PostgreSQL", "Socket.IO"],
+    stack: ["React", "TypeScript", "Node.js", "Prisma", "PostgreSQL"],
     bullets: [
       "Feed communautaire",
       "Scores et équipes",
-      "Sessions temps réel",
-      "Identités joueurs",
+      "Sessions de jeu",
+      "Cartes joueurs",
     ],
     image: assetUrl("nextone-score.webp"),
     imageSecondary: assetUrl("nextone-court.png"),
     imageAlt: "Visuel produit de score final dans NextOne",
   },
-  {
-    id: "playlist",
-    number: "05",
-    title: "Playlist Automator",
-    kicker: "Automation · APIs musicales",
-    summary:
-      "Un outil Python qui transforme une playlist ou un mix vidéo en playlist musicale sans service payant.",
-    challenge:
-      "Extraire les pistes, nettoyer des titres bruyants et retrouver les bonnes correspondances dans un autre catalogue.",
-    response:
-      "Une chaîne yt-dlp + Spotipy avec nettoyage, recherche, création de playlist et rapport des correspondances.",
-    impact:
-      "Une automatisation gratuite, réutilisable et documentée pour un besoin concret du quotidien.",
-    role: "Conception du pipeline, intégrations API et CLI",
-    stack: ["Python", "yt-dlp", "Spotipy", "API", "CLI"],
-    bullets: [
-      "Playlists et mixes",
-      "Nettoyage intelligent",
-      "Recherche de titres",
-      "Rapport de transfert",
-    ],
-    image: assetUrl("playlist-notebook.webp"),
-    imageAlt:
-      "Illustration du pipeline d'automatisation de playlists",
-    href:
-      "https://github.com/SHALLSHADOWS/-youtube-spotify-playlist-automator",
-  },
 ];
 
-const labProjects = [
+const tools = [
   {
-    name: "Student Helpdesk",
-    type: "Support IT full-stack",
-    detail: "React + API Spring Boot pour suivre les demandes étudiantes.",
-    href: "https://github.com/SHALLSHADOWS/React-StudentsHelpdesk",
+    name: "wa-bot",
+    type: "Node.js · WhatsApp",
+    detail: "Bot WhatsApp personnel avec tableau de bord protégé et déploiement sur Render.",
   },
   {
-    name: "Crypto Sentinel",
-    type: "Prototype IA / Web3",
-    detail: "Architecture FastAPI pour surveiller et analyser des tokens.",
-    href: "https://github.com/SHALLSHADOWS/Crypto-Sentinel",
+    name: "FLUX",
+    type: "TypeScript · React · Fastify",
+    detail: "Lecteur web local de catalogues de chaînes, avec import de listes, favoris et profils.",
   },
   {
-    name: "Instant Chat",
-    type: "Temps réel",
-    detail: "Expérimentation de messagerie instantanée et de présence.",
-    href: "https://github.com/SHALLSHADOWS/Instant-Chap-App",
-  },
-  {
-    name: "Pokémon Review API",
-    type: "Backend Java",
-    detail: "API Spring autour d’un catalogue et de critiques structurées.",
-    href: "https://github.com/SHALLSHADOWS/PokemonReview-SpringProject",
+    name: "Playlist Automator",
+    type: "Python · APIs musicales",
+    detail: "Transforme une playlist ou un mix vidéo en playlist musicale avec yt-dlp et Spotipy.",
+    href: "https://github.com/SHALLSHADOWS/-youtube-spotify-playlist-automator",
   },
 ];
 
@@ -203,7 +365,38 @@ function Reveal({ children, className = "", delay = 0 }) {
   );
 }
 
+function DiagramVisual({ project, expanded = false }) {
+  return (
+    <div
+      className={`diagram-visual ${expanded ? "is-expanded" : ""}`}
+      role="img"
+      aria-label={`Schéma d’architecture de ${project.title}`}
+    >
+      <p className="diagram-caption">Schéma d’architecture</p>
+      <div className="diagram-groups">
+        {project.diagram.groups.map((group) => (
+          <div className="diagram-group" key={group.title}>
+            <h4>{group.title}</h4>
+            <ol className={group.arrows ? "has-arrows" : ""}>
+              {group.nodes.map((node) => (
+                <li key={node.name}>
+                  <strong>{node.name}</strong>
+                  {node.detail && <span>{node.detail}</span>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ProjectVisual({ project, expanded = false }) {
+  if (project.diagram) {
+    return <DiagramVisual project={project} expanded={expanded} />;
+  }
+
   if (project.imageSecondary) {
     return (
       <div className={`nextone-visual ${expanded ? "is-expanded" : ""}`}>
@@ -266,13 +459,30 @@ function ProjectDialog({ project, open, onOpenChange }) {
                 <p>{project.response}</p>
               </article>
               <article>
-                <span>03 / Résultat</span>
+                <span>03 / Résultat et état</span>
                 <p>{project.impact}</p>
               </article>
             </div>
 
+            {project.details && (
+              <div className="dialog-details">
+                <h4>Périmètre</h4>
+                <ul>
+                  {project.details.map((detail) => (
+                    <li key={detail.title}>
+                      <strong>{detail.title}</strong>
+                      <span>{detail.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             <div className="dialog-footer">
               <p>{project.role}</p>
+              {!project.href && project.note && (
+                <span className="dialog-note">{project.note}</span>
+              )}
               {project.href && (
                 <a
                   href={project.href}
@@ -293,14 +503,23 @@ function ProjectDialog({ project, open, onOpenChange }) {
 
 export function App() {
   const theme = useTheme();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [category, setCategory] = useState("Tous");
+  const [activeId, setActiveId] = useState(projects[0].id);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactState, setContactState] = useState("idle");
   const [emailFallback, setEmailFallback] = useState("mailto:aroukoumeisrael@gmail.com");
   const sendingContact = useRef(false);
   const reduceMotion = useReducedMotion();
-  const activeProject = projects[activeIndex];
+  const visibleProjects =
+    category === "Tous"
+      ? projects
+      : projects.filter((project) => project.categories.includes(category));
+  const activeIndex = Math.max(
+    0,
+    visibleProjects.findIndex((project) => project.id === activeId),
+  );
+  const activeProject = visibleProjects[activeIndex];
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
     stiffness: 120,
@@ -339,8 +558,20 @@ export function App() {
   };
 
   const goToProject = (nextIndex) => {
-    const normalized = (nextIndex + projects.length) % projects.length;
-    setActiveIndex(normalized);
+    const normalized =
+      (nextIndex + visibleProjects.length) % visibleProjects.length;
+    setActiveId(visibleProjects[normalized].id);
+  };
+
+  const chooseCategory = (next) => {
+    setCategory(next);
+    const nextVisible =
+      next === "Tous"
+        ? projects
+        : projects.filter((project) => project.categories.includes(next));
+    if (!nextVisible.some((project) => project.id === activeId)) {
+      setActiveId(nextVisible[0].id);
+    }
   };
 
   return (
@@ -393,18 +624,41 @@ export function App() {
             </p>
           </Reveal>
 
+          <div
+            className="project-filters"
+            role="group"
+            aria-label="Filtrer les projets par catégorie"
+          >
+            {["Tous", ...categories].map((name) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={category === name}
+                className={category === name ? "is-active" : ""}
+                onClick={() => chooseCategory(name)}
+              >
+                {name}
+                <span>
+                  {name === "Tous"
+                    ? projects.length
+                    : projects.filter((project) => project.categories.includes(name)).length}
+                </span>
+              </button>
+            ))}
+          </div>
+
           <div className="project-toolbar">
             <div className="project-tabs" role="tablist" aria-label="Choisir un projet">
-              {projects.map((project, index) => (
+              {visibleProjects.map((project, index) => (
                 <button
                   key={project.id}
                   type="button"
                   role="tab"
                   aria-selected={activeIndex === index}
                   className={activeIndex === index ? "is-active" : ""}
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => setActiveId(project.id)}
                 >
-                  <span>{project.number}</span>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
                   {project.title}
                 </button>
               ))}
@@ -420,7 +674,7 @@ export function App() {
               </button>
               <span>
                 {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                {String(projects.length).padStart(2, "0")}
+                {String(visibleProjects.length).padStart(2, "0")}
               </span>
               <button
                 className="icon-button"
@@ -460,6 +714,12 @@ export function App() {
 
                 <div className="notebook-left">
                   <p className="project-kicker">{activeProject.kicker}</p>
+                  {(activeProject.featured || activeProject.client) && (
+                    <p className="project-badges">
+                      {activeProject.featured && <span className="is-featured">À la une</span>}
+                      {activeProject.client && <span>Projet client</span>}
+                    </p>
+                  )}
                   <h3>{activeProject.title}</h3>
                   <p className="project-summary">{activeProject.summary}</p>
 
@@ -478,6 +738,9 @@ export function App() {
                   >
                     Lire l’étude de cas <ArrowUpRight aria-hidden="true" />
                   </button>
+                  {!activeProject.href && activeProject.note && (
+                    <p className="project-note">{activeProject.note}</p>
+                  )}
                 </div>
 
                 <div className="notebook-stack">
@@ -540,24 +803,39 @@ export function App() {
 
         <section className="lab-section" aria-labelledby="lab-title">
           <Reveal className="section-heading">
-            <p className="section-label">Le laboratoire</p>
-            <h2 id="lab-title">D’autres systèmes explorés.</h2>
+            <p className="section-label">Outils</p>
+            <h2 id="lab-title">Outils et automatisations.</h2>
           </Reveal>
 
           <div className="lab-list">
-            {labProjects.map((project, index) => (
-              <Reveal key={project.name} delay={index * 0.05}>
-                <a href={project.href} target="_blank" rel="noreferrer">
+            {tools.map((tool, index) => {
+              const content = (
+                <>
                   <span>{String(index + 1).padStart(2, "0")}</span>
                   <div>
-                    <h3>{project.name}</h3>
-                    <p>{project.detail}</p>
+                    <h3>{tool.name}</h3>
+                    <p>{tool.detail}</p>
                   </div>
-                  <em>{project.type}</em>
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              </Reveal>
-            ))}
+                  <em>{tool.type}</em>
+                  {tool.href ? (
+                    <ArrowUpRight aria-hidden="true" />
+                  ) : (
+                    <small>Dépôt privé</small>
+                  )}
+                </>
+              );
+              return (
+                <Reveal key={tool.name} delay={index * 0.05}>
+                  {tool.href ? (
+                    <a href={tool.href} target="_blank" rel="noreferrer">
+                      {content}
+                    </a>
+                  ) : (
+                    <div className="lab-row">{content}</div>
+                  )}
+                </Reveal>
+              );
+            })}
           </div>
         </section>
 
@@ -569,7 +847,7 @@ export function App() {
 
           <div className="career-ledger">
             <Reveal className="career-row">
-              <time>2024 — Aujourd’hui</time>
+              <time>2024 à aujourd’hui</time>
               <div>
                 <h3>Développeur Full-Stack · Doonya Labs</h3>
                 <p>
@@ -761,8 +1039,6 @@ export function App() {
           Conçu et développé par Lem Israel Aroukoume
         </div>
         <div className="footer-meta">
-          <a href={assetUrl("tiktok-privacy.html")}>Confidentialité</a>
-          <a href={assetUrl("tiktok-terms.html")}>Conditions</a>
           <span>Ouagadougou · 2026</span>
         </div>
       </footer>

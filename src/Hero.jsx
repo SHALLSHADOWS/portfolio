@@ -241,7 +241,7 @@ export default function Hero({ mode }) {
         </div>
 
       </div>
-      <p className="sr-only" aria-live={manualPause ? "polite" : "off"}>{index + 1} / 3 — {slide.label}</p>
+      <p className="sr-only" aria-live={manualPause ? "polite" : "off"}>{index + 1} / 3, {slide.label}</p>
     </section>
   );
 }
