@@ -550,14 +550,6 @@ img {
 }
 
 .project-story span,
-.dialog-story span {
-  color: var(--blue);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
 
 .project-story p {
   margin: 9px 0 0;
@@ -1181,106 +1173,6 @@ img {
   color: var(--blue);
 }
 
-.dialog-backdrop {
-  position: fixed;
-  z-index: 120;
-  inset: 0;
-  background: rgba(17, 16, 14, 0.72);
-  backdrop-filter: blur(8px);
-}
-
-.dialog-viewport {
-  position: fixed;
-  z-index: 121;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  overflow-y: auto;
-  padding: 28px;
-}
-
-.dialog-popup {
-  width: min(1180px, 100%);
-  max-height: calc(100dvh - 56px);
-  overflow-y: auto;
-  border: 1px solid var(--ink);
-  border-radius: 28px;
-  background: var(--paper);
-  padding: clamp(24px, 4vw, 60px);
-  box-shadow: 0 36px 100px rgba(0, 0, 0, 0.38);
-}
-
-.dialog-popup:focus {
-  outline: 3px solid var(--blue);
-  outline-offset: 4px;
-}
-
-.dialog-topline,
-.dialog-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.dialog-topline > span {
-  color: var(--blue);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.dialog-title {
-  margin: 32px 0 0;
-  font-family: var(--display);
-  font-size: clamp(4rem, 8vw, 8rem);
-  font-weight: 400;
-  line-height: 0.9;
-}
-
-.dialog-description {
-  max-width: 54rem;
-  margin: 18px 0 32px;
-  color: var(--muted);
-  font-size: 1.18rem;
-  line-height: 1.55;
-}
-
-.dialog-story {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 32px;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-}
-
-.dialog-story article {
-  padding: 26px;
-  border-left: 1px solid var(--line);
-}
-
-.dialog-story article:first-child {
-  border-left: 0;
-}
-
-.dialog-story p {
-  margin: 10px 0 0;
-  line-height: 1.5;
-}
-
-.dialog-footer {
-  margin-top: 26px;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-}
-
-.dialog-footer p {
-  margin: 0;
-}
-
 /* An image-led spread with a separate, compact reading column. */
 .projects-section {
   padding-top: 48px;
@@ -1570,18 +1462,8 @@ img {
     grid-column: 2;
   }
 
-  .dialog-story {
-    grid-template-columns: 1fr;
-  }
 
-  .dialog-story article {
-    border-top: 1px solid var(--line);
-    border-left: 0;
-  }
 
-  .dialog-story article:first-child {
-    border-top: 0;
-  }
 }
 
 @media (max-width: 560px) {
@@ -1665,18 +1547,8 @@ img {
     flex-direction: column;
   }
 
-  .dialog-viewport {
-    padding: 10px;
-  }
 
-  .dialog-popup {
-    max-height: calc(100dvh - 20px);
-  }
 
-  .dialog-footer {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1845,9 +1717,6 @@ body { transition: background-color 700ms ease, color 700ms ease; }
 [data-theme="night"] .section-heading > p:last-child { color: var(--muted); }
 [data-theme="night"] .contact-direct { background: #0d151e; color: #f2eee4; }
 [data-theme="night"] .contact-direct p, [data-theme="night"] .contact-socials { color: #c7d0d7; }
-[data-theme="night"] .dialog-popup { background: #202b37; }
-[data-theme="night"] .dialog-story p { color: var(--muted); }
-[data-theme="night"] .dialog-popup > .project-image { background: #eee7d7; mix-blend-mode: normal; }
 [data-theme="night"] .contact-form input, [data-theme="night"] .contact-form textarea { color: var(--ink); background: #141d27; }
 
 @media (min-width: 821px) and (max-width: 1180px) {
@@ -2115,54 +1984,12 @@ body { transition: background-color 700ms ease, color 700ms ease; }
 }
 
 .project-note,
-.dialog-note {
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-}
 
-.dialog-note {
-  margin: 0;
-}
 
-.dialog-details {
-  margin-top: 26px;
-}
 
-.dialog-details h4 {
-  margin: 0 0 12px;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--blue);
-}
 
-.dialog-details ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 
-.dialog-details li {
-  display: grid;
-  gap: 4px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-family: var(--sans);
-}
 
-.dialog-details li span {
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
 
 /* Compact tools list. */
 .lab-list .lab-row {
